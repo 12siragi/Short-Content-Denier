@@ -21,3 +21,4 @@ web-build/
 .idea/
 .vscode/
 .DS_Store
+*.sqlite3

@@ -1,0 +1,34 @@
+# Development only: DEBUG is on and the passwords are throwaway.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: scd
+      POSTGRES_USER: scd
+      POSTGRES_PASSWORD: scd
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scd -d scd"]
+      interval: 3s
+      retries: 20
+
+  web:
+    build: .
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DEBUG: "1"
+      DB_NAME: scd
+      DB_USER: scd
+      DB_PASSWORD: scd
+      DB_HOST: db
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

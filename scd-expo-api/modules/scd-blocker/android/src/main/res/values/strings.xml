@@ -1,0 +1,4 @@
+<resources>
+  <string name="scd_service_name">Short Content Denier</string>
+  <string name="scd_service_description">Takes you back from Instagram Reels and YouTube Shorts during your schedule. It does not read or send messages or captions.</string>
+</resources>
